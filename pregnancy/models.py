@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 from django.forms import ValidationError  # type: ignore
 from users.models import Patient, StaffProfile
+from django.core.exceptions import ValidationError
 
 # Create your models here.
 class Pregnancy(models.Model):
@@ -62,13 +63,6 @@ class RiskAssessment(models.Model):
     notes = models.TextField(blank=True)
 
 
-from django.core.exceptions import ValidationError
-
-
-# from django.db import models
-# from django.core.exceptions import ValidationError
-# from django.conf import settings
-# from datetime import datetime
 
 class Appointment(models.Model):
     patient = models.ForeignKey('users.Patient', on_delete=models.CASCADE, related_name='appointments', verbose_name='Patient')

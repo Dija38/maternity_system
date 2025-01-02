@@ -1,31 +1,3 @@
-# from django.urls import path
-# from . import views
-
-urlpatterns = [
-    # Pregnancy
-    # path('<int:patient_id>/pregnancies/', views.list_pregnancies, name='list_pregnancies'),
-    # path('<int:patient_id>/pregnancies/create/', views.create_pregnancy, name='create_pregnancy'),
-    # path('pregnancies/<int:pregnancy_id>/update/', views.update_pregnancy, name='update_pregnancy'),
-    # path('pregnancies/<int:pregnancy_id>/delete/', views.delete_pregnancy, name='delete_pregnancy'),
-
-    # # Medications
-    # path('pregnancies/<int:pregnancy_id>/medications/', views.list_medications, name='list_medications'),
-    # path('pregnancies/<int:pregnancy_id>/medications/create/', views.create_medication, name='create_medication'),
-    # path('medications/<int:medication_id>/update/', views.update_medication, name='update_medication'),
-    # path('medications/<int:medication_id>/delete/', views.delete_medication, name='delete_medication'),
-
-    # # Risk Assessments
-    # path('pregnancies/<int:pregnancy_id>/risk-assessment/', views.view_risk_assessment, name='view_risk_assessment'),
-    # path('pregnancies/<int:pregnancy_id>/risk-assessment/create-or-update/', views.create_or_update_risk_assessment, name='create_or_update_risk_assessment'),
-    # # path('pregnancies/<int:pregnancy_id>/risk-assessment/delete/', views.delete_risk_assessment, name='delete_risk_assessment'),
-
-    # # Appointments
-    # path('<int:patient_id>/appointments/', views.list_appointments, name='list_appointments'),
-    # path('<int:patient_id>/appointments/create/', views.create_appointment, name='create_appointment'),
-    # path('appointments/<int:appointment_id>/update/', views.update_appointment, name='update_appointment'),
-    # path('appointments/<int:appointment_id>/delete/', views.delete_appointment, name='delete_appointment'),
-]
-
 from django.urls import path
 from . import views
 

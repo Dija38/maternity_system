@@ -21,7 +21,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('users/', include('users.urls')),  # Include users app URLs
+    path('', include('users.urls')),  # Include users app URLs
     path('pregnancy/', include('pregnancy.urls')),  # Include pregnancy app URLs
 ]
 

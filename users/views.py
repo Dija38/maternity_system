@@ -3,13 +3,71 @@ from django.contrib.auth.models import User
 from django.http import JsonResponse
 from .models import StaffProfile, Patient,CustomUser
 from django.db import transaction
+from django.contrib.auth import authenticate, login
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+
+
+
+# Render the login page
+def render_login_page(request):
+    return render(request, 'login.html')  # Ensure the login.html template exists
+
+# Patient Dashboard View
+@login_required
+def patient_dashboard(request):
+    # Add any context you want to pass to the template
+    return render(request, 'patients/dashboard.html')
+
+# Staff Dashboard View
+@login_required
+def staff_dashboard(request):
+    # Add any context you want to pass to the template
+    return render(request, 'staff/dashboard.html')
+
+# Handle login logic
+def handle_login(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        # Authenticate the user
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            # Log the user in
+            login(request, user)
+
+            # Redirect based on user type
+            if user.user_type == 'patient':
+                return redirect('patient_dashboard')  # Replace with your actual URL name
+            elif user.user_type == 'staff':
+                return redirect('staff_dashboard')  # Replace with your actual URL name
+            else:
+                messages.error(request, 'Invalid user type.')
+                return redirect('login')
+        else:
+            messages.error(request, 'Invalid username or password.')
+            return redirect('login')
+
+    return redirect('login')
+
+
+
+
+
+
+
+
+
+
 
 # Staff Views
 def create_staff_form(request):
     """
     Renders an HTML form for creating a new staff member.
     """
-    return render(request, 'users/create_staff.html')
+    return render(request, 'staff/create_staff.html')
 
 
 
@@ -57,7 +115,7 @@ def list_staff(request):
     Lists all staff members and passes their data to an HTML template.
     """
     staff = StaffProfile.objects.all()
-    return render(request, 'users/list_staff.html', {'staff': staff})
+    return render(request, 'staff/list_staff.html', {'staff': staff})
 
 
 
@@ -75,7 +133,7 @@ def staff_detail(request, staff_id):
     context = {
         'staff': staff,
     }
-    return render(request, 'users/staff_detail.html', context)
+    return render(request, 'staff/staff_detail.html', context)
 
 
 
@@ -84,7 +142,7 @@ def update_staff_form(request, staff_id):
     Renders an HTML form for updating a staff member's details.
     """
     staff = get_object_or_404(StaffProfile, staff_id=staff_id)
-    return render(request, 'users/update_staff.html', {'staff': staff})
+    return render(request, 'staff/update_staff.html', {'staff': staff})
 
 
 

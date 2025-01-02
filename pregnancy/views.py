@@ -10,19 +10,19 @@ from .models import Appointment, Pregnancy, MaternalHealthRecord, Medication, Ri
 
 # 1. Render Create Forms
 def create_pregnancy_page(request):
-    return render(request, 'create_pregnancy.html')
+    return render(request, 'pregnancy/create_pregnancy.html')
 
 def create_maternal_health_record_page(request):
-    return render(request, 'create_maternal_health_record.html')
+    return render(request, 'maternal_health_record/create_maternal_health_record.html')
 
 def create_medication_page(request):
-    return render(request, 'create_medication.html')
+    return render(request, 'medication/create_medication.html')
 
 def create_risk_assessment_page(request):
-    return render(request, 'create_risk_assessment.html')
+    return render(request, 'risk_assessment/create_risk_assessment.html')
 
 def create_delivery_page(request):
-    return render(request, 'create_delivery.html')
+    return render(request, 'delivery/create_delivery.html')
 
 # 2. Creation Logic
 def create_pregnancy(request):
@@ -113,23 +113,23 @@ def create_delivery(request):
 # 3. Render Update Forms
 def update_pregnancy_page(request, pk):
     pregnancy = get_object_or_404(Pregnancy, pk=pk)
-    return render(request, 'update_pregnancy.html', {'pregnancy': pregnancy})
+    return render(request, 'pregnancy/update_pregnancy.html', {'pregnancy': pregnancy})
 
 def update_maternal_health_record_page(request, pk):
     record = get_object_or_404(MaternalHealthRecord, pk=pk)
-    return render(request, 'update_maternal_health_record.html', {'record': record})
+    return render(request, 'maternal_health_record/update_maternal_health_record.html', {'record': record})
 
 def update_medication_page(request, pk):
     medication = get_object_or_404(Medication, pk=pk)
-    return render(request, 'update_medication.html', {'medication': medication})
+    return render(request, 'medication/update_medication.html', {'medication': medication})
 
 def update_risk_assessment_page(request, pk):
     assessment = get_object_or_404(RiskAssessment, pk=pk)
-    return render(request, 'update_risk_assessment.html', {'assessment': assessment})
+    return render(request, 'risk_assessment/update_risk_assessment.html', {'assessment': assessment})
 
 def update_delivery_page(request, pk):
     delivery = get_object_or_404(Delivery, pk=pk)
-    return render(request, 'update_delivery.html', {'delivery': delivery})
+    return render(request, 'delivery/update_delivery.html', {'delivery': delivery})
 
 # 4. Update Logic
 def update_pregnancy(request, pk):
@@ -189,44 +189,44 @@ def update_delivery(request, pk):
 # 5. List Records
 def list_pregnancies(request):
     pregnancies = Pregnancy.objects.all()
-    return render(request, 'pregnancy_list.html', {'pregnancies': pregnancies})
+    return render(request, 'pregnancy/pregnancy_list.html', {'pregnancies': pregnancies})
 
 def list_maternal_health_records(request):
     records = MaternalHealthRecord.objects.all()
-    return render(request, 'maternal_health_record_list.html', {'records': records})
+    return render(request, 'maternal_health_record/maternal_health_record_list.html', {'records': records})
 
 def list_medications(request):
     medications = Medication.objects.all()
-    return render(request, 'medication_list.html', {'medications': medications})
+    return render(request, 'medication/medication_list.html', {'medications': medications})
 
 def list_risk_assessments(request):
     assessments = RiskAssessment.objects.all()
-    return render(request, 'risk_assessment_list.html', {'assessments': assessments})
+    return render(request, 'risk_assessment/risk_assessment_list.html', {'assessments': assessments})
 
 def list_deliveries(request):
     deliveries = Delivery.objects.all()
-    return render(request, 'delivery_list.html', {'deliveries': deliveries})
+    return render(request, 'delivery/delivery_list.html', {'deliveries': deliveries})
 
 # 6. Detail View
 def detail_pregnancy(request, pk):
     pregnancy = get_object_or_404(Pregnancy, pk=pk)
-    return render(request, 'pregnancy_detail.html', {'pregnancy': pregnancy})
+    return render(request, 'pregnancy/pregnancy_detail.html', {'pregnancy': pregnancy})
 
 def detail_maternal_health_record(request, pk):
     record = get_object_or_404(MaternalHealthRecord, pk=pk)
-    return render(request, 'maternal_health_record_detail.html', {'record': record})
+    return render(request, 'maternal_health_record/maternal_health_record_detail.html', {'record': record})
 
 def detail_medication(request, pk):
     medication = get_object_or_404(Medication, pk=pk)
-    return render(request, 'medication_detail.html', {'medication': medication})
+    return render(request, 'medication/medication_detail.html', {'medication': medication})
 
 def detail_risk_assessment(request, pk):
     assessment = get_object_or_404(RiskAssessment, pk=pk)
-    return render(request, 'risk_assessment_detail.html', {'assessment': assessment})
+    return render(request, 'risk_assessment/risk_assessment_detail.html', {'assessment': assessment})
 
 def detail_delivery(request, pk):
     delivery = get_object_or_404(Delivery, pk=pk)
-    return render(request, 'delivery_detail.html', {'delivery': delivery})
+    return render(request, 'delivery/delivery_detail.html', {'delivery': delivery})
 
 # 7. Delete Record
 def delete_pregnancy(request, pk):

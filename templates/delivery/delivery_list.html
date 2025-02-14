@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Delivery Records</h1>
+    
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Search by Pregnancy ID">
+    
+    <a href="{% url 'pregnancy:create_delivery_page' %}" class="btn btn-primary mb-3">Create Delivery Record</a>
+    
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Delivery ID</th>
+                <th>Pregnancy ID</th>
+                <th>Delivery Date</th>
+                <th>Delivery Status</th>
+                <th>Mother Status</th>
+                <th>Child Status</th>
+                <th>Head Doctor</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="deliveryTable">
+            {% for delivery in deliveries %}
+            <tr>
+                <td>{{ delivery.id }}</td>
+                <td>{{ delivery.pregnancy.pregnancy_id }}</td>
+                <td>{{ delivery.delivery_date }}</td>
+                <td>{{ delivery.delivery_status }}</td>
+                <td>{{ delivery.mother_status }}</td>
+                <td>{{ delivery.child_status }}</td>
+                <td>{{ delivery.head_doctor.first_name }} {{ delivery.head_doctor.last_name }}</td>
+                <td>
+                    <a href="{% url 'pregnancy:update_delivery_page' delivery.pk %}" class="btn btn-warning btn-sm">Update</a>
+                    <a href="{% url 'pregnancy:delete_delivery' delivery.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toUpperCase();
+        let rows = document.querySelectorAll("#deliveryTable tr");
+        
+        rows.forEach(row => {
+            let pregnancyId = row.cells[1].textContent.toUpperCase();
+            
+            if (pregnancyId.includes(filter)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    });
+</script>
+{% endblock %}

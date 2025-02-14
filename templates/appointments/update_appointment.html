@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Update Appointment</h1>
+    
+    <form method="POST" action="{% url 'pregnancy:update_appointment' appointment.id %}">
+        {% csrf_token %}
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Appointment Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="patient">Patient</label>
+                        <input type="text" class="form-control" value="{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}" disabled>
+                        <input type="hidden" name="patient" value="{{ appointment.patient.patient_id }}">
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for="staff">Staff</label>
+                        <input type="text" class="form-control" value="{{ appointment.staff.first_name }} {{ appointment.staff.last_name }}" disabled>
+                        <input type="hidden" name="staff" value="{{ appointment.staff.staff_id }}">
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="date">Date</label>  
+                        <input type="date" class="form-control" name="date" value="{{ appointment.date|date:'Y-m-d' }}" {% if appointment.status != 'pending' or  appointment.created_by != user %}disabled{% endif %}>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="time">Time</label>
+                        <input type="time" class="form-control" name="time" value="{{ appointment.time|time:'H:i' }}" {% if appointment.status != 'pending' or  appointment.created_by != user %}disabled{% endif %}>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        <label for="reason_for_visit">Reason for Visit</label>
+                        <textarea class="form-control" name="reason_for_visit" rows="3" {% if appointment.status != 'pending' or  appointment.created_by != user %}disabled{% endif %}>{{ appointment.reason_for_visit }}</textarea>
+                    </div>
+                </div>
+                
+                {% if user.user_type == 'staff' %}
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="status">Status</label>
+                        <select class="form-control" name="status">
+                            <option value="pending" {% if appointment.status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="scheduled" {% if appointment.status == 'scheduled' %}selected{% endif %} {% if appointment.status in 'completed cancelled' %}disabled{% endif %}>Scheduled</option>
+                            <option value="completed" {% if appointment.status == 'completed' %}selected{% endif %} {% if appointment.status in 'cancelled' %}disabled{% endif %}>Completed</option>
+                            <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Update Appointment</button>
+    </form>
+</div>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function(e) {
+        const dateInput = document.querySelector("input[name='date']");
+        const timeInput = document.querySelector("input[name='time']");
+        const reasonInput = document.querySelector("textarea[name='reason_for_visit']");
+        const statusInput = document.querySelector("select[name='status']");
+        
+        if (!dateInput.disabled) {
+            if (new Date(`${dateInput.value}T${timeInput.value}`) < new Date()) {
+                e.preventDefault();
+                alert("Cannot schedule an appointment in the past.");
+            }
+        }
+        
+        if (!statusInput.disabled && statusInput.value === "") {
+            e.preventDefault();
+            alert("Please select a valid status.");
+        }
+    });
+</script>
+{% endblock %}

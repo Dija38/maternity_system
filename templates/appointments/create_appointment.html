@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Create Appointment</h1>
+    
+    <form method="POST" action="{% url 'pregnancy:create_appointment' %}">
+        {% csrf_token %}
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Appointment Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="patient">Patient</label>
+                        {% if user.user_type == 'patient' %}
+                            <input type="text" class="form-control" value="{{ user.patient.first_name }} {{ user.patient.last_name }}" disabled>
+                            <input type="hidden" name="patient" value="{{ user.patient.patient_id }}">
+                        {% else %}
+                            <!-- <select class="form-control" name="patient" required>
+                                <option value="">Select Patient</option>
+                                {% for patient in patients %}
+                                    <option value="{{ patient.id }}">{{ patient.first_name }} {{ patient.last_name }}</option>
+                                {% endfor %}
+                            </select> -->
+                            <input type="text" class="form-control" name="patient" required>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for="staff">Staff</label>
+                        {% if user.user_type == 'staff' %}
+                            <input type="text" class="form-control" value="{{ user.staff_profile.first_name }} {{ user.staff_profile.last_name }}" disabled>
+                            <input type="hidden" name="staff" value="{{ user.staff_profile.staff_id }}">
+                        {% else %}
+                            <!-- <select class="form-control" name="staff" required>
+                                <option value="">Select Staff</option>
+                                {% for staff in staff_members %}
+                                    <option value="{{ staff.id }}">{{ staff.first_name }} {{ staff.last_name }}</option>
+                                {% endfor %}
+                            </select> -->
+                            <input type="text" class="form-control" name="staff" required>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="date">Date</label>
+                        <input type="date" class="form-control" name="date" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="time">Time</label>
+                        <input type="time" class="form-control" name="time" required>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        <label for="reason_for_visit">Reason for Visit</label>
+                        <textarea class="form-control" name="reason_for_visit" rows="3" required></textarea>
+                    </div>
+                </div>
+                
+                {% if user.user_type == 'staff' %}
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="status">Status</label>
+                        <select class="form-control" name="status">
+                            <option value="pending">Pending</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Create Appointment</button>
+    </form>
+</div>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function(e) {
+        const dateInput = document.querySelector("input[name='date']").value;
+        const timeInput = document.querySelector("input[name='time']").value;
+        const appointmentDateTime = new Date(`${dateInput}T${timeInput}`);
+        
+        if (appointmentDateTime < new Date()) {
+            e.preventDefault();
+            alert("Cannot schedule an appointment in the past.");
+        }
+    });
+</script>
+{% endblock %}

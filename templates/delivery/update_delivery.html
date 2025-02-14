@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Update Delivery Record</h1>
+    
+    <form method="POST" action="{% url 'pregnancy:update_delivery' delivery.pk %}">
+        {% csrf_token %}
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Delivery Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="pregnancy_id">Pregnancy ID</label>
+                        <input type="text" class="form-control" value="{{ delivery.pregnancy.pregnancy_id }}" disabled>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="delivery_date">Delivery Date</label>
+                        <input type="date" class="form-control" name="delivery_date" value="{{ delivery.delivery_date|date:'Y-m-d' }}" required>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="delivery_status">Delivery Status</label>
+                        <select class="form-control" name="delivery_status" required>
+                            <option value="safe" {% if delivery.delivery_status == 'safe' %}selected{% endif %}>Safe</option>
+                            <option value="complicated" {% if delivery.delivery_status == 'complicated' %}selected{% endif %}>Complicated</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="mother_status">Mother Status</label>
+                        <select class="form-control" name="mother_status" required>
+                            <option value="alive" {% if delivery.mother_status == 'alive' %}selected{% endif %}>Alive</option>
+                            <option value="deceased" {% if delivery.mother_status == 'deceased' %}selected{% endif %}>Deceased</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="child_status">Child Status</label>
+                        <select class="form-control" name="child_status" required>
+                            <option value="alive" {% if delivery.child_status == 'alive' %}selected{% endif %}>Alive</option>
+                            <option value="deceased" {% if delivery.child_status == 'deceased' %}selected{% endif %}>Deceased</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="pregnancy_status">Pregnancy Status</label>
+                        <select class="form-control" name="pregnancy_status" required>
+                            <option value="active" {% if delivery.pregnancy.status == 'active' %}selected{% endif %}>Active</option>
+                            <option value="completed" {% if delivery.pregnancy.status == 'completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        <label for="notes">Notes</label>
+                        <textarea class="form-control" name="notes">{{ delivery.notes }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Update Delivery Record</button>
+    </form>
+</div>
+{% endblock %}

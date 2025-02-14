@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Update Maternal Health Record</h1>
+    
+    <form method="POST" action="{% url 'pregnancy:update_maternal_health_record' record.pk %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Health Record Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" class="form-control" name="weight" value="{{ record.weight }}" step="0.01" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="blood_pressure">Blood Pressure</label>
+                        <input type="text" class="form-control" name="blood_pressure" value="{{ record.blood_pressure }}" required>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="sugar_level">Sugar Level</label>
+                        <input type="number" class="form-control" name="sugar_level" value="{{ record.sugar_level }}" step="0.01">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="fetal_heart_rate">Fetal Heart Rate</label>
+                        <input type="number" class="form-control" name="fetal_heart_rate" value="{{ record.fetal_heart_rate }}" required>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        <label for="notes">Notes</label>
+                        <textarea class="form-control" name="notes">{{ record.notes }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Medications</h5>
+                <div id="medications">
+                    {% for medication in medications %}
+                    <div class="medication-entry mb-3">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="medication_name[]" value="{{ medication.name }}" placeholder="Medication Name">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control" name="medication_dosage[]" value="{{ medication.dosage }}" placeholder="Dosage">
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="medication_instructions[]" value="{{ medication.instructions }}" placeholder="Instructions">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="date" class="form-control" name="medication_start_date[]" value="{{ medication.start_date|date:'Y-m-d' }}">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="date" class="form-control" name="medication_end_date[]" value="{{ medication.end_date|date:'Y-m-d' }}">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="addMedication()">Add Medication</button>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Update Health Record</button>
+    </form>
+</div>
+
+<script>
+    function addMedication() {
+        let container = document.getElementById("medications");
+        let entry = document.createElement("div");
+        entry.classList.add("medication-entry", "mb-3");
+        entry.innerHTML = `
+            <div class="row">
+                <div class="col-md-3">
+                    <input type="text" class="form-control" name="medication_name[]" placeholder="Medication Name">
+                </div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" name="medication_dosage[]" placeholder="Dosage">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" name="medication_instructions[]" placeholder="Instructions">
+                </div>
+                <div class="col-md-2">
+                    <input type="date" class="form-control" name="medication_start_date[]">
+                </div>
+                <div class="col-md-2">
+                    <input type="date" class="form-control" name="medication_end_date[]">
+                </div>
+            </div>
+        `;
+        container.appendChild(entry);
+    }
+</script>
+
+{% endblock %}

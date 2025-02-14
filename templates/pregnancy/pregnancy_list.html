@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Pregnancy List</h1>
+    
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Search by Patient ID or Pregnancy ID">
+    
+    <a href="{% url 'pregnancy:create_pregnancy_page' %}" class="btn btn-primary mb-3">Create Pregnancy</a>
+    
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Pregnancy ID</th>
+                <th>Patient ID</th>
+                <th>Patient Name</th>
+                <th>Conception Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="pregnancyTable">
+            {% for pregnancy in pregnancies %}
+            <tr>
+                <td>{{ pregnancy.pregnancy_id|default:"N/A" }}</td>
+                <td>{{ pregnancy.patient.patient_id|default:"N/A" }}</td>
+                <td>{{ pregnancy.patient.first_name|default:"N/A" }} {{ pregnancy.patient.last_name|default:"N/A" }}</td>
+                <td>{{ pregnancy.conception_date|default:"N/A" }}</td>
+                <td>{{ pregnancy.due_date|default:"N/A" }}</td>
+                <td>{{ pregnancy.status|default:"N/A" }}</td>
+                <td>
+                    <a href="{% url 'pregnancy:pregnancy_report' pregnancy.pregnancy_id %}" class="btn btn-secondary btn-sm">View</a>
+                    <a href="{% url 'pregnancy:update_pregnancy_page' pregnancy.pk %}" class="btn btn-warning btn-sm">Update</a>
+                    <a href="{% url 'pregnancy:delete_pregnancy' pregnancy.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toUpperCase();
+        let rows = document.querySelectorAll("#pregnancyTable tr");
+        
+        rows.forEach(row => {
+            let patientId = row.cells[1].textContent.toUpperCase();
+            let pregnancyId = row.cells[0].textContent.toUpperCase();
+            
+            if (patientId.includes(filter) || pregnancyId.includes(filter)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    });
+</script>
+{% endblock %}

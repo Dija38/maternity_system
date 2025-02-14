@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Create Pregnancy</h1>
+    
+    <form method="POST" action="{% url 'pregnancy:create_pregnancy' %}">
+        {% csrf_token %}
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Pregnancy Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="patient_id">Patient ID</label>
+                        <input type="text" class="form-control" name="patient_id" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="conception_date">Conception Date</label>
+                        <input type="date" class="form-control" name="conception_date" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Risk Assessment</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="risk_level">Risk Level</label>
+                        <select class="form-control" name="risk_level" required>
+                            <option value="low">Low</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="risk_notes">Risk Notes</label>
+                        <textarea class="form-control" name="risk_notes"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Pregnancy</button>
+    </form>
+</div>
+{% endblock %}

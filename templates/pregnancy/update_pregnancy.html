@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Update Pregnancy</h1>
+    
+    <form method="POST" action="{% url 'pregnancy:update_pregnancy' pregnancy.pk %}">
+        {% csrf_token %}
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Pregnancy Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="conception_date">Conception Date</label>
+                        <input type="date" class="form-control" name="conception_date" value="{{ pregnancy.conception_date|date:'Y-m-d' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="status">Status</label>
+                        <select class="form-control" name="status">
+                            <option value="active" {% if pregnancy.status == 'active' %}selected{% endif %}>Active</option>
+                            <option value="completed" {% if pregnancy.status == 'completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Risk Assessment</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="risk_level">Risk Level</label>
+                        <select class="form-control" name="risk_level">
+                            <option value="low" {% if risk_assessment.risk_level == 'low' %}selected{% endif %}>Low</option>
+                            <option value="moderate" {% if risk_assessment.risk_level == 'moderate' %}selected{% endif %}>Moderate</option>
+                            <option value="high" {% if risk_assessment.risk_level == 'high' %}selected{% endif %}>High</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="risk_notes">Risk Notes</label>
+                        <textarea class="form-control" name="risk_notes">{{ risk_assessment.notes|default:"N/A" }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Update Pregnancy</button>
+    </form>
+</div>
+{% endblock %}

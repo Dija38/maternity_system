@@ -20,7 +20,7 @@ class MaternalHealthRecordAdmin(admin.ModelAdmin):
 
 @admin.register(Medication)
 class MedicationAdmin(admin.ModelAdmin):
-    list_display = ('pregnancy', 'name', 'prescribed_by', 'start_date', 'end_date')
+    list_display = ('health_record', 'name', 'prescribed_by', 'start_date', 'end_date')
     search_fields = ('name', 'pregnancy__patient__name', 'prescribed_by__staff_id')
     list_filter = ('start_date', 'end_date')
     ordering = ('-start_date',)

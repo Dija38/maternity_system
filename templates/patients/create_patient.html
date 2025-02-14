@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Create New Patient</h1>
+    
+    <form method="POST" action="{% url 'users:create_patient' %}">
+        {% csrf_token %}
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">User Account Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="username">Username</label>
+                        <input type="text" class="form-control" name="username" required>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" class="form-control" name="confirm_password" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-primary">Patient Profile Details</h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="first_name">First Name</label>
+                        <input type="text" class="form-control" name="first_name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" class="form-control" name="last_name" required>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="date_of_birth">Date of Birth</label>
+                        <input type="date" class="form-control" name="date_of_birth" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="phone">Phone</label>
+                        <input type="text" class="form-control" name="phone" required>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label for="emergency_contact">Emergency Contact</label>
+                        <input type="text" class="form-control" name="emergency_contact" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="address">Address</label>
+                        <input type="text" class="form-control" name="address" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Create Patient</button>
+    </form>
+</div>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function(e) {
+        const password = document.querySelector("input[name='password']").value;
+        const confirmPassword = document.querySelector("input[name='confirm_password']").value;
+        
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            alert("Passwords do not match!");
+        }
+    });
+</script>
+{% endblock %}

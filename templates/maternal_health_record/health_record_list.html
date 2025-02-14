@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="h3 mb-4 text-gray-800">Maternal Health Records</h1>
+    
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Search by Pregnancy ID">
+    
+    <a href="{% url 'pregnancy:create_maternal_health_record_page' %}" class="btn btn-primary mb-3">Create Health Record</a>
+    
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Pregnancy ID</th>
+                <th>Assessed By</th>
+                <th>Date Recorded</th>
+                <th>Weight</th>
+                <th>Blood Pressure</th>
+                <th>Fetal Heart Rate</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="healthRecordTable">
+            {% for record in records %}
+            <tr>
+                <td>{{ record.id }}</td>
+                <td>{{ record.pregnancy.pregnancy_id }}</td>
+                <td>{{ record.assessed_by.first_name|default:"N/A" }}</td>
+                <td>{{ record.date_recorded }}</td>
+                <td>{{ record.weight|default:"N/A" }}</td>
+                <td>{{ record.blood_pressure|default:"N/A" }}</td>
+                <td>{{ record.fetal_heart_rate|default:"N/A" }}</td>
+                <td>
+                    <a href="{% url 'pregnancy:update_maternal_health_record_page' record.pk %}" class="btn btn-warning btn-sm">Update</a>
+                    <a href="{% url 'pregnancy:delete_maternal_health_record' record.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toUpperCase();
+        let rows = document.querySelectorAll("#healthRecordTable tr");
+        
+        rows.forEach(row => {
+            let pregnancyId = row.cells[1].textContent.toUpperCase();
+            
+            if (pregnancyId.includes(filter)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    });
+</script>
+{% endblock %}

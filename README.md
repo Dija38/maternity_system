@@ -1,6 +1,4 @@
 # maternity_system
-Got it! Here’s a **detailed README.md** for your **Maternity Management System**, including setup instructions for cloning, activating the virtual environment, installing dependencies, and accessing user roles.  
-
 ---
 
 ### **README.md** for Your Django Project  

@@ -37,7 +37,7 @@ class StaffProfile(models.Model):
     staff_type = models.CharField(max_length=10, choices=STAFF_TYPE_CHOICES)
 
     def is_mid_wife(self):
-        return self.staff_type == 'mid_wife' or self.staff_type == 'nurse'
+        return self.staff_type == 'mid_wife' or self.staff_type == 'clerk'
 
     def save(self, *args, **kwargs):
         if not self.staff_id:

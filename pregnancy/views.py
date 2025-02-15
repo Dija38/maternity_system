@@ -32,6 +32,54 @@ def update_pregnancy_page(request, pk):
     risk_assessment = getattr(pregnancy, 'risk_assessment', None)
     return render(request, 'pregnancy/update_pregnancy.html', {'pregnancy': pregnancy, 'risk_assessment': risk_assessment})
 
+# @login_required
+# def create_pregnancy(request):
+#     if request.method == 'POST':
+#         patient_id = request.POST.get('patient_id')
+#         conception_date = request.POST.get('conception_date')
+#         risk_level = request.POST.get('risk_level')
+#         risk_notes = request.POST.get('risk_notes')
+        
+#         patient = get_object_or_404(Patient, patient_id=patient_id)
+#         staff = get_object_or_404(StaffProfile, user=request.user)
+
+
+#         conception_date_st = datetime.strptime(conception_date, "%Y-%m-%d").date()  # Convert string to date
+
+#         if conception_date_st > date.today():
+#             messages.error(request, "Conception date must be today or in the past.")
+#             return redirect('pregnancy:create_pregnancy_page')
+        
+#         patient_check = Patient.objects.filter(patient_id=patient_id).exists()
+#         if not patient_check:
+#             messages.error(request, "No Patient With That ID")
+#             return redirect('pregnancy:create_pregnancy_page')
+
+#         active_pregnancy = Pregnancy.objects.filter(patient=patient, status='active')
+#         if(active_pregnancy):
+#             messages.error(request, "Patient Has Active Pregnancy")
+
+#         else:
+
+
+#             pregnancy = Pregnancy.objects.create(
+#                 patient=patient,
+#                 conception_date=conception_date
+#             )
+            
+#             RiskAssessment.objects.create(
+#                 pregnancy=pregnancy,
+#                 risk_level=risk_level,
+#                 assessed_by=staff,
+#                 notes=risk_notes
+#             )
+            
+#             messages.success(request, "Pregnancy and Risk Assessment created successfully.")
+#             return redirect('pregnancy:pregnancy_list')
+#     return redirect('pregnancy:create_pregnancy_page')
+
+
+
 @login_required
 def create_pregnancy(request):
     if request.method == 'POST':
@@ -39,41 +87,47 @@ def create_pregnancy(request):
         conception_date = request.POST.get('conception_date')
         risk_level = request.POST.get('risk_level')
         risk_notes = request.POST.get('risk_notes')
-        
+
+        # Check if patient exists
+        patient_check = Patient.objects.filter(patient_id=patient_id).exists()
+        if not patient_check:  # Corrected condition
+            messages.error(request, "No Patient With That ID")
+            return redirect('pregnancy:create_pregnancy_page')
+
+        # Fetch patient and staff
         patient = get_object_or_404(Patient, patient_id=patient_id)
         staff = get_object_or_404(StaffProfile, user=request.user)
 
-
-        conception_date_st = datetime.strptime(conception_date, "%Y-%m-%d").date()  # Convert string to date
+        # Convert conception_date to date object
+        conception_date_st = datetime.strptime(conception_date, "%Y-%m-%d").date()
 
         if conception_date_st > date.today():
             messages.error(request, "Conception date must be today or in the past.")
             return redirect('pregnancy:create_pregnancy_page')
-                
-        active_pregnancy = Pregnancy.objects.filter(patient=patient, status='active')
-        if(active_pregnancy):
+
+        # Check for active pregnancy
+        active_pregnancy = Pregnancy.objects.filter(patient=patient, status='active').exists()
+        if active_pregnancy:
             messages.error(request, "Patient Has Active Pregnancy")
+            return redirect('pregnancy:create_pregnancy_page')
 
-        else:
+        # Create pregnancy and risk assessment
+        pregnancy = Pregnancy.objects.create(
+            patient=patient,
+            conception_date=conception_date_st
+        )
 
+        RiskAssessment.objects.create(
+            pregnancy=pregnancy,
+            risk_level=risk_level,
+            assessed_by=staff,
+            notes=risk_notes
+        )
 
-            pregnancy = Pregnancy.objects.create(
-                patient=patient,
-                conception_date=conception_date
-                # due_date=due_date,
-            )
-            
-            RiskAssessment.objects.create(
-                pregnancy=pregnancy,
-                risk_level=risk_level,
-                assessed_by=staff,
-                notes=risk_notes
-            )
-            
-            messages.success(request, "Pregnancy and Risk Assessment created successfully.")
-            return redirect('pregnancy:pregnancy_list')
+        messages.success(request, "Pregnancy and Risk Assessment created successfully.")
+        return redirect('pregnancy:pregnancy_list')
+
     return redirect('pregnancy:create_pregnancy_page')
-
 
 
 @login_required

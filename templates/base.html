@@ -21,6 +21,416 @@
     <link href="{% static 'css/sb-admin-2.min.css' %}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --light-blue: #E8F4FD;
+            --soft-blue: #B3D9FF;
+            --medium-blue: #7CB8E8;
+            --accent-blue: #5A9FD4;
+            --text-blue: #2C5F7C;
+            --hover-blue: #F0F8FF;
+        }
+
+        body {
+            background-color: #F8FBFF;
+        }
+
+        /* Enhanced Sidebar */
+        .bg-gradient-primary {
+            background: linear-gradient(180deg, #7CB8E8 0%, #5A9FD4 100%);
+            box-shadow: 0 0 20px rgba(92, 159, 212, 0.15);
+        }
+
+        .sidebar-brand {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin: 0.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-brand:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .sidebar-brand-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .sidebar .nav-item .nav-link {
+            position: relative;
+            margin: 0.2rem 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .sidebar .nav-item .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .sidebar .nav-item .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .sidebar .nav-item .nav-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar .nav-item.active .nav-link {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-heading {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin: 1rem 0 0.5rem 0;
+            padding: 0 1rem;
+        }
+
+        /* Collapse sections */
+        .collapse-inner {
+            background: rgba(255, 255, 255, 0.98);
+            border: none;
+            border-radius: 12px;
+            margin: 0.5rem;
+            box-shadow: 0 8px 30px rgba(92, 159, 212, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .collapse-header {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .collapse-item {
+            color: var(--text-blue);
+            border-radius: 8px;
+            margin: 0.1rem 0.5rem;
+            padding: 0.6rem 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collapse-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--light-blue), transparent);
+            transition: left 0.4s;
+        }
+
+        .collapse-item:hover::before {
+            left: 100%;
+        }
+
+        .collapse-item:hover {
+            background: var(--light-blue);
+            color: var(--accent-blue);
+            transform: translateX(8px);
+        }
+
+        /* Enhanced Topbar */
+        .topbar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(92, 159, 212, 0.08);
+            border-bottom: 1px solid var(--light-blue);
+        }
+
+        /* User Profile Dropdown */
+        .nav-item.dropdown .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: var(--hover-blue);
+            border: 1px solid transparent;
+        }
+
+        .nav-item.dropdown .nav-link:hover {
+            background: var(--light-blue);
+            border-color: var(--soft-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(92, 159, 212, 0.1);
+        }
+
+        .img-profile {
+            border: 2px solid var(--medium-blue);
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.dropdown:hover .img-profile {
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        /* Enhanced Dropdown Menu */
+        .dropdown-menu {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(92, 159, 212, 0.15);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.75rem;
+            min-width: 220px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item {
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin: 0.2rem 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--light-blue), transparent);
+            transition: left 0.4s;
+        }
+
+        .dropdown-item:hover::before {
+            left: 100%;
+        }
+
+        .dropdown-item:hover {
+            background: var(--light-blue);
+            color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        /* Enhanced Modals */
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(92, 159, 212, 0.2);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--medium-blue), var(--accent-blue));
+            color: white;
+            border: none;
+            padding: 1.5rem;
+        }
+
+        .modal-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .modal-title i {
+            margin-right: 0.5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            background: var(--hover-blue);
+            border: none;
+            padding: 1rem 2rem;
+        }
+
+        /* Enhanced Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--medium-blue), var(--accent-blue));
+            border: none;
+            border-radius: 10px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(92, 159, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-blue);
+            color: var(--text-blue);
+            border: 1px solid var(--soft-blue);
+            border-radius: 10px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--soft-blue);
+            border-color: var(--medium-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Messages */
+        .alert {
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(92, 159, 212, 0.1);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, var(--light-blue), var(--soft-blue));
+            color: var(--text-blue);
+            border-left: 4px solid var(--medium-blue);
+        }
+
+        /* Profile Modal Specific */
+        .profile-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--light-blue);
+        }
+
+        .profile-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .profile-label {
+            font-weight: 600;
+            color: var(--text-blue);
+        }
+
+        .profile-value {
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        /* Enhanced Scroll to Top */
+        .scroll-to-top {
+            background: linear-gradient(135deg, var(--medium-blue), var(--accent-blue));
+            box-shadow: 0 4px 20px rgba(92, 159, 212, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 30px rgba(92, 159, 212, 0.4);
+        }
+
+        /* Sidebar Toggle Button */
+        #sidebarToggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        #sidebarToggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(180deg);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sidebar .nav-item .nav-link:hover {
+                transform: none;
+            }
+            
+            .collapse-item:hover {
+                transform: none;
+            }
+        }
+
+        /* Loading states */
+        .loading {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Smooth transitions for all interactive elements */
+        * {
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+    </style>
 </head>
 
 <body id="page-top">
@@ -33,10 +443,10 @@
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{%url 'users:dashboard_redirect' %}">
-                <!-- <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-laugh-wink"></i>
-                </div> -->
-                <div class="sidebar-brand-text mx-3">Maternity System</div>
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Maternity Tracking System</div>
             </a>
 
             <!-- Divider -->
@@ -80,7 +490,7 @@
                         <!-- Pregnancy Management -->
                         <li class="nav-item">
                             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePregnancy">
-                                <i class="fas fa-fw fa-wrench"></i>
+                                <i class="fas fa-fw fa-baby"></i>
                                 <span>Pregnancy</span>
                             </a>
                             <div id="collapsePregnancy" class="collapse">
@@ -95,7 +505,7 @@
                         <!-- Maternal Health Records -->
                         <li class="nav-item">
                             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMHR">
-                                <i class="fas fa-fw fa-wrench"></i>
+                                <i class="fas fa-fw fa-file-medical"></i>
                                 <span>Health Records</span>
                             </a>
                             <div id="collapseMHR" class="collapse">
@@ -110,7 +520,7 @@
                         <!-- Delivery Records -->
                         <li class="nav-item">
                             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseDLV">
-                                <i class="fas fa-fw fa-wrench"></i>
+                                <i class="fas fa-fw fa-procedures"></i>
                                 <span>Delivery</span>
                             </a>
                             <div id="collapseDLV" class="collapse">
@@ -127,7 +537,7 @@
                         <!-- Patient Management -->
                         <li class="nav-item">
                             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePatient">
-                                <i class="fas fa-fw fa-cog"></i>
+                                <i class="fas fa-fw fa-user-injured"></i>
                                 <span>Patient</span>
                             </a>
                             <div id="collapsePatient" class="collapse">
@@ -144,7 +554,7 @@
                 <!-- Maternity Record -->
                 <li class="nav-item">
                     <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMTR">
-                        <i class="fas fa-fw fa-wrench"></i>
+                        <i class="fas fa-fw fa-file-medical-alt"></i>
                         <span>Maternity Record</span>
                     </a>
                     <div id="collapseMTR" class="collapse">
@@ -156,14 +566,11 @@
                 </li>
             {% endif %}
         {% endif %}
-        
-
-
 
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAPT"
                     aria-expanded="true" aria-controls="collapseAPT">
-                    <i class="fas fa-fw fa-wrench"></i>
+                    <i class="fas fa-fw fa-calendar-alt"></i>
                     <span>Appointment</span>
                 </a>
                 <div id="collapseAPT" class="collapse" aria-labelledby="headingAPT"
@@ -202,11 +609,8 @@
                         <i class="fa fa-bars"></i>
                     </button>
 
-
-
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
-
 
                         <div class="topbar-divider d-none d-sm-block"></div>
 
@@ -229,6 +633,14 @@
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#profileModal">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Profile
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Settings
+                                </a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="{% url 'users:logout' %}" data-toggle="modal" data-target="#logoutModal">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
@@ -276,15 +688,102 @@
         <i class="fas fa-angle-up"></i>
     </a>
 
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="profileModalLabel">
+                        <i class="fas fa-user"></i>
+                        User Profile
+                    </h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true" style="color: white;">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <img class="rounded-circle mb-3" src="{% static 'img/undraw_profile.svg' %}" 
+                             alt="Profile" style="width: 80px; height: 80px; border: 3px solid var(--medium-blue);">
+                        <h5 class="mb-0" style="color: var(--text-blue);">
+                            {% if user.user_type == 'staff' %}
+                                {{ user.staff_profile.first_name }} {{ user.staff_profile.last_name }}
+                            {% elif user.user_type == 'patient' %}
+                                {{ user.patient.first_name }} {{ user.patient.last_name }}
+                            {% else %}
+                                {{ user.username }}
+                            {% endif %}
+                        </h5>
+                        <p class="text-muted">
+                            {% if user.user_type == 'staff' %}
+                                {{ user.staff_profile.get_staff_type_display }}
+                            {% else %}
+                                {{ user.get_user_type_display }}
+                            {% endif %}
+                        </p>
+                    </div>
+                    
+                    {% if user.user_type == 'staff' %}
+                        <div class="profile-info-row">
+                            <span class="profile-label">Staff ID:</span>
+                            <span class="profile-value">{{ user.staff_profile.staff_id }}</span>
+                        </div>
+                        <div class="profile-info-row">
+                            <span class="profile-label">Phone:</span>
+                            <span class="profile-value">{{ user.staff_profile.phone }}</span>
+                        </div>
+                        <div class="profile-info-row">
+                            <span class="profile-label">Address:</span>
+                            <span class="profile-value">{{ user.staff_profile.address|truncatechars:30 }}</span>
+                        </div>
+                    {% elif user.user_type == 'patient' %}
+                        <div class="profile-info-row">
+                            <span class="profile-label">Patient ID:</span>
+                            <span class="profile-value">{{ user.patient.patient_id }}</span>
+                        </div>
+                        <div class="profile-info-row">
+                            <span class="profile-label">Date of Birth:</span>
+                            <span class="profile-value">{{ user.patient.date_of_birth }}</span>
+                        </div>
+                        <div class="profile-info-row">
+                            <span class="profile-label">Phone:</span>
+                            <span class="profile-value">{{ user.patient.phone }}</span>
+                        </div>
+                        <div class="profile-info-row">
+                            <span class="profile-label">Emergency Contact:</span>
+                            <span class="profile-value">{{ user.patient.emergency_contact }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="profile-info-row">
+                        <span class="profile-label">Username:</span>
+                        <span class="profile-value">{{ user.username }}</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-label">Member Since:</span>
+                        <span class="profile-value">{{ user.date_joined|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Close</button>
+                    <button class="btn btn-primary" type="button">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Logout Modal-->
     <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Ready to Leave?
+                    </h5>
                     <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
+                        <span aria-hidden="true" style="color: white;">×</span>
                     </button>
                 </div>
                 <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
@@ -312,6 +811,7 @@
     <!-- Page level custom scripts -->
     <script src="{% static 'js/demo/chart-area-demo.js' %}"></script>
     <script src="{% static 'js/demo/chart-pie-demo.js' %}"></script>
+
     <script>
         (function() {
             if (window.history.replaceState) {
@@ -324,10 +824,199 @@
                 window.location.reload();
             }
         };
+
+        // Enhanced interactions
+        $(document).ready(function() {
+            // Auto-dismiss alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+
+            // Add loading state to buttons
+            $('.btn').on('click', function() {
+                var btn = $(this);
+                if (!btn.hasClass('no-loading')) {
+                    btn.addClass('loading');
+                    setTimeout(function() {
+                        btn.removeClass('loading');
+                    }, 2000);
+                }
+            });
+
+            // Smooth scrolling for anchor links
+            $('a[href*="#"]').on('click', function(e) {
+                var target = $(this.hash);
+                if (target.length) {
+                    e.preventDefault();
+                    $('html, body').animate({
+                        scrollTop: target.offset().top - 70
+                    }, 800);
+                }
+            });
+
+            // Enhanced dropdown animations
+            $('.dropdown').on('show.bs.dropdown', function() {
+                $(this).find('.dropdown-menu').addClass('animated--grow-in');
+            });
+
+            // Add ripple effect to buttons
+            $('.btn').on('click', function(e) {
+                var btn = $(this);
+                var ripple = $('<span class="ripple"></span>');
+                btn.append(ripple);
+                
+                var x = e.pageX - btn.offset().left;
+                var y = e.pageY - btn.offset().top;
+                
+                ripple.css({
+                    left: x + 'px',
+                    top: y + 'px'
+                });
+                
+                setTimeout(function() {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Enhanced sidebar toggle with animation
+        $('#sidebarToggle, #sidebarToggleTop').on('click', function() {
+            $('body').toggleClass('sidebar-toggled');
+            $('.sidebar').toggleClass('toggled');
+            
+            // Rotate toggle button
+            $(this).toggleClass('rotated');
+        });
+
+        // Close sidebar when clicking outside on mobile
+        $(document).on('click', function(e) {
+            if ($(window).width() < 768) {
+                if (!$(e.target).closest('.sidebar, .navbar').length) {
+                    if ($('body').hasClass('sidebar-toggled')) {
+                        $('body').removeClass('sidebar-toggled');
+                        $('.sidebar').removeClass('toggled');
+                    }
+                }
+            }
+        });
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        /* Additional animations and effects */
+        .animated--grow-in {
+            animation: growIn 0.2s ease-out;
+        }
+
+        @keyframes growIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Ripple effect for buttons */
+        .btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Sidebar toggle rotation */
+        #sidebarToggle.rotated,
+        #sidebarToggleTop.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* Enhanced focus states for accessibility */
+        .nav-link:focus,
+        .dropdown-item:focus,
+        .btn:focus {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        /* Loading overlay for buttons */
+        .btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: loading-shimmer 1.5s infinite;
+        }
+
+        @keyframes loading-shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Improved mobile responsiveness */
+        @media (max-width: 576px) {
+            .modal-dialog {
+                margin: 1rem;
+            }
+            
+            .sidebar-brand-text {
+                font-size: 0.9rem;
+            }
+            
+            .profile-info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+        }
+
+        /* Dark mode support (optional) */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text-blue: #B3D9FF;
+                --hover-blue: #1a2332;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .sidebar,
+            .topbar,
+            .scroll-to-top,
+            .modal {
+                display: none !important;
+            }
+            
+            #content-wrapper {
+                margin-left: 0 !important;
+            }
+            
+            .container-fluid {
+                padding: 0 !important;
+            }
+        }
+    </style>
 
 </body>
 

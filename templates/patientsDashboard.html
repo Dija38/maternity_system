@@ -2,228 +2,1032 @@
 {% load static %}
 
 {% block content %}
-<div class="container py-4">
-    <!-- Header Section -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Patient Dashboard</h1>
-        <div class="badge bg-primary px-3 py-2">
-            <i class="fas fa-user-circle me-1"></i>Welcome, {{ user.patient.first_name }}
-        </div>
-    </div>
-
-    <!-- Quick Stats Cards -->
-    <div class="row g-4 mb-4">
-        <!-- Active Pregnancy Card -->
-        <div class="col-xl-3 col-md-6">
-            <div class="card border-left-primary shadow h-100">
-                <div class="card-body">
-                    <div class="row align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Active Pregnancy</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                {% if active_pregnancy %}
-                                    Week {{ active_pregnancy.current_week }}
-                                {% else %}
-                                    No Active Pregnancy
-                                {% endif %}
-                            </div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-baby fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Completed Pregnancies Card -->
-        <div class="col-xl-3 col-md-6">
-            <div class="card border-left-success shadow h-100">
-                <div class="card-body">
-                    <div class="row align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Completed Pregnancies</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ completed_pregnancies }}</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-check-circle fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Next Appointment Card -->
-        <div class="col-xl-3 col-md-6">
-            <div class="card border-left-info shadow h-100">
-                <div class="card-body">
-                    <div class="row align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Next Appointment</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                {% if upcoming_appointments %}
-                                    {{ upcoming_appointments.0.date|date:"M d, Y" }}
-                                {% else %}
-                                    None Scheduled
-                                {% endif %}
-                            </div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Health Status Card -->
-        <div class="col-xl-3 col-md-6">
-            <div class="card border-left-warning shadow h-100">
-                <div class="card-body">
-                    <div class="row align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Health Status</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">Normal</div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-heartbeat fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Health Trends Section -->
+<div class="container-fluid">
+    <!-- Welcome Header -->
     <div class="row mb-4">
-        <!-- Weight Trend Chart -->
-        <div class="col-xl-6">
-            <div class="card shadow mb-4">
-                <div class="card-header py-3 d-flex justify-content-between align-items-center">
-                    <h6 class="m-0 font-weight-bold text-primary">Weight Trend</h6>
-                    <div class="dropdown">
-                        <button class="btn btn-link" type="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-ellipsis-v"></i>
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Last Week</a></li>
-                            <li><a class="dropdown-item" href="#">Last Month</a></li>
-                            <li><a class="dropdown-item" href="#">All Time</a></li>
-                        </ul>
+        <div class="col-12">
+            <div class="welcome-header p-4 rounded-3" style="background: linear-gradient(135deg, #e8f5e8 0%, #f3e5f5 100%); border-left: 5px solid #1976d2;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="text-primary mb-1">Welcome back, {{ patient.first_name }}!</h2>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-id-badge me-2"></i>Patient ID: {{ patient.patient_id }}
+                            {% if current_pregnancy %}
+                            <span class="mx-3">|</span>
+                            <i class="fas fa-baby me-2"></i>Pregnancy ID: {{ current_pregnancy.pregnancy_id }}
+                            {% endif %}
+                        </p>
                     </div>
-                </div>
-                <div class="card-body">
-                    <canvas id="weightChart" style="height: 300px;"></canvas>
-                </div>
-            </div>
-        </div>
-
-        <!-- Fetal Heart Rate Chart -->
-        <div class="col-xl-6">
-            <div class="card shadow mb-4">
-                <div class="card-header py-3 d-flex justify-content-between align-items-center">
-                    <h6 class="m-0 font-weight-bold text-primary">Fetal Heart Rate</h6>
-                    <div class="dropdown">
-                        <button class="btn btn-link" type="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-ellipsis-v"></i>
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Last Week</a></li>
-                            <li><a class="dropdown-item" href="#">Last Month</a></li>
-                            <li><a class="dropdown-item" href="#">All Time</a></li>
-                        </ul>
+                    <div class="text-end">
+                        <div class="badge badge-primary badge-lg">
+                            {% if current_pregnancy %}
+                                <i class="fas fa-heart me-1"></i>Expecting
+                            {% else %}
+                                <i class="fas fa-user me-1"></i>Patient
+                            {% endif %}
+                        </div>
                     </div>
-                </div>
-                <div class="card-body">
-                    <canvas id="heartRateChart" style="height: 300px;"></canvas>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Upcoming Appointments Section -->
-    <div class="card shadow mb-4">
-        <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Upcoming Appointments</h6>
+    {% if current_pregnancy %}
+    <!-- Current Pregnancy Progress -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm pregnancy-card">
+                <div class="card-header bg-gradient text-white" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 50%, #ff6b9d 100%);">
+                    <h5 class="mb-0">
+                        <i class="fas fa-baby me-2"></i>Your Pregnancy Journey
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="row mb-3">
+                                <div class="col-sm-6 col-lg-3 mb-3">
+                                    <div class="stat-card text-center p-3 bg-light rounded">
+                                        <h3 class="text-primary mb-0">{{ pregnancy_progress.weeks }}</h3>
+                                        <small class="text-muted">Weeks</small>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-lg-3 mb-3">
+                                    <div class="stat-card text-center p-3 bg-light rounded">
+                                        <h3 class="text-success mb-0">{{ pregnancy_progress.days }}</h3>
+                                        <small class="text-muted">Days</small>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-lg-3 mb-3">
+                                    <div class="stat-card text-center p-3 bg-light rounded">
+                                        <h3 class="text-info mb-0">{{ pregnancy_progress.remaining_days }}</h3>
+                                        <small class="text-muted">Days Left</small>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-lg-3 mb-3">
+                                    <div class="stat-card text-center p-3 bg-light rounded">
+                                        <h3 class="text-warning mb-0">T{{ pregnancy_progress.trimester }}</h3>
+                                        <small class="text-muted">Trimester</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Pregnancy Progress</span>
+                                    <span class="text-primary">{{ pregnancy_progress.progress_percentage }}%</span>
+                                </div>
+                                <div class="progress" style="height: 12px;">
+                                    <div class="progress-bar bg-gradient" 
+                                         style="width: {{ pregnancy_progress.progress_percentage }}%; background: linear-gradient(90deg, #ff6b6b 0%, #ff8e53 50%, #ff6b9d 100%);"
+                                         role="progressbar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <strong class="text-muted">Conception Date</strong>
+                                    <br><span class="text-primary">{{ pregnancy_progress.conception_date|date:"M d, Y" }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <strong class="text-muted">Due Date</strong>
+                                    <br><span class="text-success">{{ pregnancy_progress.due_date|date:"M d, Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="pregnancy-illustration text-center">
+                                {% if pregnancy_progress.trimester == 1 %}
+                                    <div class="trimester-icon" style="font-size: 4rem; color: #ff6b6b;">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                    <h6 class="mt-3 text-muted">First Trimester</h6>
+                                    <p class="small text-muted">Your baby is developing rapidly!</p>
+                                {% elif pregnancy_progress.trimester == 2 %}
+                                    <div class="trimester-icon" style="font-size: 4rem; color: #ff8e53;">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                    <h6 class="mt-3 text-muted">Second Trimester</h6>
+                                    <p class="small text-muted">The golden period of pregnancy!</p>
+                                {% else %}
+                                    <div class="trimester-icon" style="font-size: 4rem; color: #ff6b9d;">
+                                        <i class="fas fa-baby"></i>
+                                    </div>
+                                    <h6 class="mt-3 text-muted">Third Trimester</h6>
+                                    <p class="small text-muted">Getting ready to meet your baby!</p>
+                                {% endif %}
+                            </div>
+                            
+                            {% if risk_assessment %}
+                            <div class="alert 
+                                {% if risk_assessment.risk_level == 'high' %}alert-danger
+                                {% elif risk_assessment.risk_level == 'moderate' %}alert-warning
+                                {% else %}alert-success{% endif %} mt-3">
+                                <h6 class="alert-heading mb-1">
+                                    <i class="fas fa-shield-alt me-2"></i>Risk Assessment
+                                </h6>
+                                <span class="badge 
+                                    {% if risk_assessment.risk_level == 'high' %}bg-danger
+                                    {% elif risk_assessment.risk_level == 'moderate' %}bg-warning
+                                    {% else %}bg-success{% endif %}">
+                                    {{ risk_assessment.get_risk_level_display }}
+                                </span>
+                                <small class="d-block mt-1">
+                                    Assessed on {{ risk_assessment.assessment_date|date:"M d, Y" }}
+                                </small>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Doctor</th>
-                            <th>ID</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for appointment in upcoming_appointments %}
-                        <tr>
-                            <td>{{ appointment.date|date:"M d, Y" }}</td>
-                            <td>{{ appointment.time|time:"H:i" }}</td>
-                            <td>Dr. {{ appointment.staff.last_name }}</td>
-                            <td>{{ appointment.staff.staff_id }}</td>
-                            <td>
-                                <span class="badge bg-primary">{{ appointment.status }}</span>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="6" class="text-center py-4">
-                                <i class="fas fa-calendar-times fa-2x text-muted mb-3 d-block"></i>
-                                <p class="text-muted mb-0">No upcoming appointments scheduled</p>
-                            </td>
-                        </tr>
+    </div>
+    {% endif %}
+
+    <!-- Quick Stats Row -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">{{ appointment_stats.upcoming }}</h3>
+                            <p class="mb-0">Upcoming Appointments</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-calendar-alt fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">{{ appointment_stats.total }} total appointments</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">{{ health_records|length }}</h3>
+                            <p class="mb-0">Health Records</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-heartbeat fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">
+                            {% if latest_vitals %}Last check: {{ latest_vitals.date|date:"M d" }}{% else %}No records yet{% endif %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">{{ total_pregnancies }}</h3>
+                            <p class="mb-0">Total Pregnancies</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-baby-carriage fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">
+                            {% if current_pregnancy %}Currently pregnant{% else %}No active pregnancy{% endif %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100 shadow-sm border-0" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <div class="card-body text-white">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3 class="mb-0">{{ medications|length }}</h3>
+                            <p class="mb-0">Active Medications</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-pills fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <small class="opacity-75">Current prescriptions</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Row -->
+    <div class="row mb-4">
+        <!-- Next Appointment & Health Tips -->
+        <div class="col-lg-4 mb-4">
+            {% if next_appointment %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>Next Appointment
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="appointment-date-badge me-3">
+                            <div class="text-center bg-primary text-white rounded p-2">
+                                <div class="fw-bold">{{ next_appointment.date|date:"M" }}</div>
+                                <div class="h4 mb-0">{{ next_appointment.date|date:"d" }}</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h6 class="mb-1">{{ next_appointment.date|date:"l" }}</h6>
+                            <p class="text-muted mb-0">{{ next_appointment.time|time:"H:i" }}</p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-primary">With {{ next_appointment.staff.first_name }} {{ next_appointment.staff.last_name }}</h6>
+                        <p class="text-muted small mb-0">{{ next_appointment.reason_for_visit }}</p>
+                    </div>
+                    <span class="badge 
+                        {% if next_appointment.status == 'scheduled' %}bg-success
+                        {% elif next_appointment.status == 'pending' %}bg-warning
+                        {% else %}bg-secondary{% endif %}">
+                        {{ next_appointment.get_status_display }}
+                    </span>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if health_tips %}
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Health Tips
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for tip in health_tips %}
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                        <span class="small">{{ tip }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Vital Signs Chart -->
+        <div class="col-lg-8 mb-4">
+            {% if vital_trends %}
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-primary">
+                        <i class="fas fa-chart-line me-2"></i>Your Vital Signs Trend
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="vitalTrendsChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+            {% else %}
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    <div class="text-center">
+                        <i class="fas fa-chart-line fa-4x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Vital Signs Data</h5>
+                        <p class="text-muted">Your health records will appear here after your first check-up.</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Latest Vitals & Recent Activity -->
+    <div class="row mb-4">
+        {% if latest_vitals %}
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-primary">
+                        <i class="fas fa-stethoscope me-2"></i>Latest Vital Signs
+                    </h5>
+                    <small class="text-muted">Recorded on {{ latest_vitals.date|date:"M d, Y" }}</small>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6 col-lg-3 mb-3">
+                            <div class="vital-stat">
+                                <div class="vital-icon bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-weight"></i>
+                                </div>
+                                <h5 class="mb-0">{{ latest_vitals.weight }} kg</h5>
+                                <small class="text-muted">Weight</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3 mb-3">
+                            <div class="vital-stat">
+                                <div class="vital-icon bg-danger text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-heartbeat"></i>
+                                </div>
+                                <h5 class="mb-0">{{ latest_vitals.blood_pressure }}</h5>
+                                <small class="text-muted">Blood Pressure</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3 mb-3">
+                            <div class="vital-stat">
+                                <div class="vital-icon bg-success text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <h5 class="mb-0">{{ latest_vitals.sugar_level|default:"--" }}</h5>
+                                <small class="text-muted">Sugar Level</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3 mb-3">
+                            <div class="vital-stat">
+                                <div class="vital-icon bg-info text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h5 class="mb-0">{{ latest_vitals.heart_rate }}</h5>
+                                <small class="text-muted">Fetal HR (bpm)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-primary">
+                        <i class="fas fa-history me-2"></i>Recent Activity
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if recent_activity %}
+                    <div class="list-group list-group-flush">
+                        {% for activity in recent_activity|slice:":5" %}
+                        <div class="list-group-item">
+                            <div class="d-flex">
+                                <div class="activity-icon me-3 mt-1">
+                                    <i class="fas fa-{{ activity.icon }} text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">{{ activity.title }}</h6>
+                                    <p class="mb-1 small text-muted">{{ activity.description }}</p>
+                                    <small class="text-muted">{{ activity.date|date:"M d, Y" }}</small>
+                                </div>
+                                <span class="badge 
+                                    {% if activity.status == 'completed' %}bg-success
+                                    {% elif activity.status == 'scheduled' %}bg-primary
+                                    {% elif activity.status == 'pending' %}bg-warning
+                                    {% else %}bg-secondary{% endif %} ms-2">
+                                    {{ activity.status|title }}
+                                </span>
+                            </div>
+                        </div>
                         {% endfor %}
-                    </tbody>
-                </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-calendar-alt fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No recent activity</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointments & Medications -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-primary">
+                        <i class="fas fa-calendar-check me-2"></i>Upcoming Appointments
+                    </h5>
+                    <span class="badge bg-primary">{{ upcoming_appointments|length }}</span>
+                </div>
+                <div class="card-body p-0">
+                    {% if upcoming_appointments %}
+                    <div class="list-group list-group-flush">
+                        {% for appointment in upcoming_appointments %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="d-flex">
+                                    <div class="appointment-date me-3 text-center">
+                                        <div class="bg-primary text-white rounded px-2 py-1">
+                                            <small class="d-block">{{ appointment.date|date:"M" }}</small>
+                                            <strong>{{ appointment.date|date:"d" }}</strong>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1">{{ appointment.staff.first_name }} {{ appointment.staff.last_name }}</h6>
+                                        <p class="mb-1 text-muted small">{{ appointment.reason_for_visit|truncatechars:60 }}</p>
+                                        <small class="text-muted">
+                                            <i class="fas fa-clock me-1"></i>{{ appointment.time|time:"H:i" }}
+                                        </small>
+                                    </div>
+                                </div>
+                                <span class="badge 
+                                    {% if appointment.status == 'scheduled' %}bg-success
+                                    {% elif appointment.status == 'pending' %}bg-warning
+                                    {% else %}bg-secondary{% endif %} ms-2">
+                                    {{ appointment.get_status_display }}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-calendar-plus fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No upcoming appointments</p>
+                        <small class="text-muted">Schedule your next check-up</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-primary">
+                        <i class="fas fa-pills me-2"></i>Current Medications
+                    </h5>
+                    <span class="badge bg-success">{{ medications|length }}</span>
+                </div>
+                <div class="card-body p-0">
+                    {% if medications %}
+                    <div class="list-group list-group-flush">
+                        {% for medication in medications|slice:":5" %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">{{ medication.name }}</h6>
+                                    <p class="mb-1 text-primary small">{{ medication.dosage }}</p>
+                                    <p class="mb-1 text-muted small">{{ medication.instructions|truncatechars:50 }}</p>
+                                    <small class="text-muted">
+                                        <i class="fas fa-user-md me-1"></i>{{ medication.prescribed_by.first_name }} {{ medication.prescribed_by.last_name }}
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted d-block">Start: {{ medication.start_date|date:"M d" }}</small>
+                                    {% if medication.end_date %}
+                                    <small class="text-muted d-block">End: {{ medication.end_date|date:"M d" }}</small>
+                                    {% else %}
+                                    <span class="badge bg-success">Ongoing</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-prescription-bottle-alt fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No current medications</p>
+                        <small class="text-muted">Your prescriptions will appear here</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pregnancy History (if any completed pregnancies) -->
+    {% if pregnancy_timeline %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-primary">
+                        <i class="fas fa-history me-2"></i>Pregnancy History
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        {% for item in pregnancy_timeline %}
+                        <div class="timeline-item mb-4">
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="timeline-badge bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 60px; height: 60px;">
+                                        <i class="fas fa-baby"></i>
+                                    </div>
+                                    <div class="text-center mt-2">
+                                        <strong class="text-primary">{{ item.pregnancy.pregnancy_id }}</strong>
+                                    </div>
+                                </div>
+                                <div class="col-lg-9">
+                                    <div class="timeline-content bg-light rounded p-3">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h6 class="text-primary mb-2">Pregnancy Details</h6>
+                                                <p class="mb-1"><strong>Conception:</strong> {{ item.pregnancy.conception_date|date:"M d, Y" }}</p>
+                                                <p class="mb-1"><strong>Due Date:</strong> {{ item.pregnancy.due_date|date:"M d, Y" }}</p>
+                                                <p class="mb-1"><strong>Status:</strong> 
+                                                    <span class="badge bg-success">{{ item.pregnancy.get_status_display }}</span>
+                                                </p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h6 class="text-primary mb-2">Summary</h6>
+                                                <p class="mb-1"><i class="fas fa-heartbeat me-2"></i>{{ item.health_records_count }} Health Records</p>
+                                                <p class="mb-1"><i class="fas fa-calendar me-2"></i>{{ item.appointments_count }} Appointments</p>
+                                                {% if item.risk_assessment %}
+                                                <p class="mb-1">
+                                                    <i class="fas fa-shield-alt me-2"></i>Risk Level: 
+                                                    <span class="badge 
+                                                        {% if item.risk_assessment.risk_level == 'high' %}bg-danger
+                                                        {% elif item.risk_assessment.risk_level == 'moderate' %}bg-warning
+                                                        {% else %}bg-success{% endif %}">
+                                                        {{ item.risk_assessment.get_risk_level_display }}
+                                                    </span>
+                                                </p>
+                                                {% endif %}
+                                                {% if item.delivery %}
+                                                <p class="mb-0">
+                                                    <i class="fas fa-baby-carriage me-2"></i>
+                                                    Delivery: {{ item.delivery.delivery_date|date:"M d, Y" }}
+                                                    <span class="badge 
+                                                        {% if item.delivery.delivery_status == 'safe' %}bg-success
+                                                        {% else %}bg-warning{% endif %}">
+                                                        {{ item.delivery.get_delivery_status_display }}
+                                                    </span>
+                                                </p>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Emergency Contact & Important Info -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Emergency Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 class="text-primary">Personal Info</h6>
+                            <p class="mb-1"><strong>Phone:</strong> {{ patient.phone }}</p>
+                            <p class="mb-1"><strong>DOB:</strong> {{ patient.date_of_birth|date:"M d, Y" }}</p>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-danger">Emergency Contact</h6>
+                            <p class="mb-0"><strong>Phone:</strong> {{ patient.emergency_contact }}</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h6 class="text-primary">Address</h6>
+                        <p class="mb-0 text-muted">{{ patient.address }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-calendar-plus me-2"></i>Schedule Appointment
+                        </button>
+                        <button class="btn btn-outline-success">
+                            <i class="fas fa-download me-2"></i>Download Health Records
+                        </button>
+                        <button class="btn btn-outline-info">
+                            <i class="fas fa-phone me-2"></i>Contact Healthcare Provider
+                        </button>
+                        <button class="btn btn-outline-warning">
+                            <i class="fas fa-ambulance me-2"></i>Emergency Services
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Chart.js Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
 <script>
-// Initialize Charts
-document.addEventListener('DOMContentLoaded', function() {
-    // Weight Chart
-    const weightCtx = document.getElementById('weightChart').getContext('2d');
-    new Chart(weightCtx, {
-        type: 'line',
-        data: {
-            labels: JSON.parse('{{ weight_trends|safe|default:"[]" }}').map(item => new Date(item.date_recorded).toLocaleDateString()),
-            datasets: [{
-                label: 'Weight (kg)',
-                data: JSON.parse('{{ weight_trends|safe|default:"[]" }}').map(item => item.avg_weight),
-                borderColor: 'rgb(75, 192, 192)',
-                tension: 0.1
-            }]
+// Vital Signs Trend Chart
+{% if vital_trends %}
+const vitalTrendsCtx = document.getElementById('vitalTrendsChart').getContext('2d');
+const vitalData = {{ vital_trends|safe }};
+
+new Chart(vitalTrendsCtx, {
+    type: 'line',
+    data: {
+        labels: vitalData.dates,
+        datasets: [{
+            label: 'Weight (kg)',
+            data: vitalData.weights,
+            borderColor: '#1976d2',
+            backgroundColor: 'rgba(25, 118, 210, 0.1)',
+            tension: 0.4,
+            fill: true,
+            yAxisID: 'y'
+        }, {
+            label: 'Fetal Heart Rate (bpm)',
+            data: vitalData.heart_rates,
+            borderColor: '#d32f2f',
+            backgroundColor: 'rgba(211, 47, 47, 0.1)',
+            tension: 0.4,
+            fill: false,
+            yAxisID: 'y1'
+        }, {
+            label: 'Sugar Level (mg/dL)',
+            data: vitalData.sugar_levels,
+            borderColor: '#388e3c',
+            backgroundColor: 'rgba(56, 142, 60, 0.1)',
+            tension: 0.4,
+            fill: false,
+            yAxisID: 'y2'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+            mode: 'index',
+            intersect: false,
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false
+        scales: {
+            x: {
+                display: true,
+                title: {
+                    display: true,
+                    text: 'Date'
+                },
+                grid: {
+                    color: 'rgba(0,0,0,0.1)'
+                }
+            },
+            y: {
+                type: 'linear',
+                display: true,
+                position: 'left',
+                title: {
+                    display: true,
+                    text: 'Weight (kg)',
+                    color: '#1976d2'
+                },
+                grid: {
+                    color: 'rgba(0,0,0,0.1)'
+                },
+                ticks: {
+                    color: '#1976d2'
+                }
+            },
+            y1: {
+                type: 'linear',
+                display: true,
+                position: 'right',
+                title: {
+                    display: true,
+                    text: 'Heart Rate (bpm)',
+                    color: '#d32f2f'
+                },
+                grid: {
+                    drawOnChartArea: false,
+                },
+                ticks: {
+                    color: '#d32f2f'
+                }
+            },
+            y2: {
+                type: 'linear',
+                display: false,
+                position: 'right',
+            }
+        },
+        plugins: {
+            legend: {
+                position: 'top',
+            },
+            tooltip: {
+                mode: 'index',
+                intersect: false,
+            }
         }
+    }
+});
+{% endif %}
+
+// Smooth animations on load
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate cards on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe all cards
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
     });
 
-    // Heart Rate Chart
-    const heartRateCtx = document.getElementById('heartRateChart').getContext('2d');
-    new Chart(heartRateCtx, {
-        type: 'line',
-        data: {
-            labels: JSON.parse('{{ fetal_heart_rate_trends|safe|default:"[]" }}').map(item => new Date(item.date_recorded).toLocaleDateString()),
-            datasets: [{
-                label: 'Heart Rate (bpm)',
-                data: JSON.parse('{{ fetal_heart_rate_trends|safe|default:"[]" }}').map(item => item.avg_heart_rate),
-                borderColor: 'rgb(255, 99, 132)',
-                tension: 0.1
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false
+    // Animate progress bars
+    const progressBars = document.querySelectorAll('.progress-bar');
+    progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = width;
+            bar.style.transition = 'width 2s ease';
+        }, 500);
+    });
+
+    // Animate counters
+    const counters = document.querySelectorAll('.card-body h3');
+    counters.forEach(counter => {
+        const target = parseInt(counter.textContent);
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            } else {
+                counter.textContent = Math.floor(current);
+            }
+        }, 30);
+    });
+});
+
+// Emergency button functionality
+document.addEventListener('click', function(e) {
+    if (e.target.textContent.includes('Emergency Services')) {
+        if (confirm('This will call emergency services. Do you want to continue?')) {
+            alert('In a real emergency, call your local emergency number immediately!');
         }
+    }
+});
+
+// Auto-refresh for appointments (every 10 minutes)
+setInterval(() => {
+    // Only refresh if there are upcoming appointments
+    const upcomingCount = {{ upcoming_appointments|length }};
+    if (upcomingCount > 0) {
+        location.reload();
+    }
+}, 600000);
+
+// Add tooltips to vital signs
+const tooltips = {
+    'Weight': 'Your weight gain during pregnancy is important for baby\'s development',
+    'Blood Pressure': 'Normal range is usually less than 120/80 mmHg',
+    'Sugar Level': 'Helps monitor gestational diabetes risk',
+    'Fetal HR': 'Normal fetal heart rate is 110-160 beats per minute'
+};
+
+// Add hover effects for vital signs
+document.querySelectorAll('.vital-stat').forEach(stat => {
+    stat.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.05)';
+        this.style.transition = 'transform 0.2s ease';
+    });
+    
+    stat.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
     });
 });
 </script>
+
+<!-- Custom CSS for Patient Dashboard -->
+<style>
+.pregnancy-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.stat-card {
+    transition: transform 0.2s ease;
+    border-radius: 15px;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.progress {
+    height: 12px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+.welcome-header {
+    border-radius: 20px;
+    background: linear-gradient(135deg, #e8f5e8 0%, #f3e5f5 100%);
+}
+
+.badge-lg {
+    font-size: 1rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+}
+
+.trimester-icon {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.appointment-date-badge {
+    min-width: 60px;
+}
+
+.vital-icon {
+    transition: transform 0.2s ease;
+}
+
+.vital-stat:hover .vital-icon {
+    transform: scale(1.1);
+}
+
+.timeline {
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 60px;
+    bottom: 0;
+    width: 2px;
+    background: #e9ecef;
+    z-index: 1;
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-badge {
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.timeline-content {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.card {
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+
+.list-group-item {
+    border-left: none;
+    border-right: none;
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+.activity-icon {
+    width: 30px;
+}
+
+.btn {
+    border-radius: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.form-control, .form-select {
+    border-radius: 15px;
+    border: 2px solid #e3f2fd;
+}
+
+.text-primary {
+    color: #1976d2 !important;
+}
+
+.bg-primary {
+    background-color: #1976d2 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 15px;
+    }
+    
+    .timeline-badge {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .card-body h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1976d2;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1565c0;
+}
+
+/* Loading animations */
+.loading {
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+</style>
 {% endblock %}

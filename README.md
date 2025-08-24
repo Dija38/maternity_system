@@ -6,7 +6,7 @@
 ```markdown
 # Maternity Management System  
 
-A Django-based system for managing maternity records, designed to handle roles for **Admin, Midwife, Clerk, and Patient**.  
+A Django-based system for managing maternity records, designed to handle roles for chf staff  **Admin, Midwife, Clerk, and Patient**.  
 
 ## **Features**  
 - Role-based authentication  
@@ -72,10 +72,9 @@ The application will be available at **[http://127.0.0.1:8000/](http://127.0.0.1
 | Role      | Username | Password | Permissions |
 |-----------|---------|----------|-------------|
 | **Admin** | admin   | test@1234 | manage  hospital employee |
-| **Midwife** | midwife | test@1234 | Manage Maternity Records, create and manage pregnancy for patient, create appointment, manage delivery |
+| **Midwife** | midwife1 | test@1234 | Manage Maternity Records, create and manage pregnancy for patient, create appointment, manage delivery |
 | **Clerk**  | clerk   | test@1234 | Manage Patient Records, manage patient in the system (add, update and delete) |
 | **Patient** | patient1 | test@1234 | View Personal Records, create appointment |
-| **Patient** | patient2 | test@1234 | View Personal Records, create appointment |
 
 *(Change these credentials after the first login.)*
 
